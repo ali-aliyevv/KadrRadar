@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/* Gecə rejimi: <html class="dark"> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Dizayn tokenləri — qrafik palitrası validasiya olunmuş default palitradan götürülüb */
+@theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --color-brand-50: #eef5fe;
+  --color-brand-100: #cce3fd;
+  --color-brand-500: #257de0;
+  --color-brand-600: #2370cd;
+  --color-brand-700: #1b64be;
+  --color-ink: #191919;
+  --color-ink-2: #666666;
+  --color-line: #e7e7e7;
+  --color-page: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-good: #0aac23;
+  --color-warn: #fbb315;
+  --color-serious: #f18a59;
+  --color-critical: #dc3c3d;
+}
+
+/* Qrafiklər üçün tema dəyişənləri (Recharts SVG atributlarında istifadə olunur) */
+:root {
+  --chart-grid: #e7e7e7;
+  --chart-axis: #666666;
+  --chart-ink: #191919;
+  --chart-track: #eef0f3;
+}
+
+/*
+ * Gecə rejimi. Tailwind v4 utilitləri rəngləri CSS dəyişənlərindən oxuyur (bg-slate-50 → var(--color-slate-50)),
+ * ona görə komponentlərə toxunmadan bütün paleti burada dəyişirik: neytral fonlar tündləşir,
+ * açıq rəngli fon çalarları (…-50, …-100) tünd çalarlara, tünd mətn rəngləri (…-700…900) açıq rənglərə çevrilir.
+ */
+.dark {
+  color-scheme: dark;
+  --color-page: #0e131b;
+  --color-surface: #161c26;
+  --color-ink: #e6eaf0;
+  --color-ink-2: #9aa5b4;
+  --color-line: #273040;
+
+  --color-slate-50: #1b2230;
+  --color-slate-100: #232c3b;
+
+  --color-brand-50: #14243a;
+  --color-brand-100: #1c3657;
+  --color-brand-500: #3a8bea;
+  --color-brand-600: #5a9fee;
+  --color-brand-700: #7db4f2;
+
+  --color-green-50: #0f261a;
+  --color-green-200: #1d4a2e;
+  --color-green-700: #5ccf87;
+  --color-green-800: #74dc9b;
+  --color-green-900: #a6edc1;
+
+  --color-amber-50: #2a2210;
+  --color-amber-200: #594414;
+  --color-amber-700: #f2c24f;
+  --color-amber-800: #f7cf6a;
+  --color-amber-900: #fbe19f;
+
+  --color-red-50: #2c1416;
+  --color-red-200: #5a2226;
+  --color-red-700: #e25555;
+  --color-red-800: #f59a9a;
+  --color-red-900: #fbc6c6;
+
+  --chart-grid: #273040;
+  --chart-axis: #9aa5b4;
+  --chart-ink: #e6eaf0;
+  --chart-track: #273040;
+}
+/* bg-white kartlar, başlıq və modal pəncərələr — "səth" rənginə keçir (text-white toxunulmur) */
+.dark .bg-white { background-color: var(--color-surface); }
+.dark .shadow-sm, .dark .shadow-lg, .dark .shadow-xl { --tw-shadow-color: rgb(0 0 0 / 0.5); }
+
+html, body, #root { height: 100%; }
+html { transition: background-color 0.2s ease; }
+body {
+  @apply bg-page text-ink antialiased;
+}
+
+/* Rəqəmlər cədvəllərdə və KPI-larda bərabər enli olsun */
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Slider (range input) */
+input[type="range"] {
+  @apply w-full cursor-pointer accent-brand-500;
+}
+
+/* Recharts fokus konturunu gizlət (klaviatura fokusu kartın özündə göstərilir) */
+.recharts-wrapper:focus, .recharts-surface:focus { outline: none; }
